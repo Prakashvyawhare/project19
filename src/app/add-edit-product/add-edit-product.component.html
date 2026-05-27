@@ -1,0 +1,126 @@
+<mat-card class="product-form-container">
+  <mat-card-header>
+    <mat-card-title>Add/Edit Product</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <!-- Error Alert -->
+    <div *ngIf="apiError" class="error-alert">
+      <strong>Error:</strong> {{ apiError }}
+    </div>
+
+    <!-- Loading Spinner -->
+    <mat-spinner *ngIf="isLoading" diameter="40" class="spinner"></mat-spinner>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <!-- Name Field -->
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Name *</mat-label>
+        <input
+          matInput
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Product name"
+          [disabled]="isLoading"
+        />
+        <mat-error *ngIf="productForm.get('name')?.getError('required')">
+          Name is required
+        </mat-error>
+        <mat-error *ngIf="productForm.get('name')?.getError('minlength')">
+          Name must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <!-- SKU Field -->
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>SKU *</mat-label>
+        <input
+          matInput
+          type="text"
+          id="sku"
+          formControlName="sku"
+          placeholder="e.g., PROD-001"
+          [disabled]="isLoading"
+        />
+        <mat-error *ngIf="productForm.get('sku')?.getError('required')">
+          SKU is required
+        </mat-error>
+        <mat-error *ngIf="productForm.get('sku')?.getError('pattern')">
+          SKU must contain only uppercase letters, numbers, and hyphens
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Category Field -->
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Category *</mat-label>
+        <input
+          matInput
+          type="text"
+          id="category"
+          formControlName="category"
+          placeholder="Product category"
+          [disabled]="isLoading"
+        />
+        <mat-error *ngIf="productForm.get('category')?.getError('required')">
+          Category is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Price Field -->
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Price *</mat-label>
+        <input
+          matInput
+          type="number"
+          id="price"
+          formControlName="price"
+          placeholder="0.00"
+          step="0.01"
+          [disabled]="isLoading"
+        />
+        <mat-error *ngIf="productForm.get('price')?.getError('required')">
+          Price is required
+        </mat-error>
+        <mat-error *ngIf="productForm.get('price')?.getError('min')">
+          Price must be greater than or equal to 0
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Stock Quantity Field -->
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Stock Quantity *</mat-label>
+        <input
+          matInput
+          type="number"
+          id="stock_quantity"
+          formControlName="stock_quantity"
+          placeholder="0"
+          [disabled]="isLoading"
+        />
+        <mat-error *ngIf="productForm.get('stock_quantity')?.getError('required')">
+          Stock quantity is required
+        </mat-error>
+        <mat-error *ngIf="productForm.get('stock_quantity')?.getError('min')">
+          Stock quantity must be 0 or more
+        </mat-error>
+        <mat-error *ngIf="productForm.get('stock_quantity')?.getError('pattern')">
+          Stock quantity must be a whole number
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Created At Field (Hidden/Read-only) -->
+      <input type="hidden" formControlName="created_at" />
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="!productForm.valid || isLoading">
+          <span *ngIf="!isLoading">Save Product</span>
+          <span *ngIf="isLoading">Saving...</span>
+        </button>
+        <button mat-raised-button type="button" (click)="resetForm()" [disabled]="isLoading">
+          Reset
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
